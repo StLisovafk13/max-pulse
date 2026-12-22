@@ -1,8 +1,9 @@
 const $=id=>document.getElementById(id)
-const feed=$('feed'), statusLine=$('status'), sound=$('sound')
-let ctx, enabled=false, preview=false, rows=[], timer, generation=0
+const feed=$('feed'), statusLine=$('status')
+let ctx, preview=false, rows=[], timer, generation=0
 function play(join){
-  if(!enabled)return
+  startAudio()
+  if(!ctx)return
   const notes=join?[523,659,784,1047]:[880,620,880,620,880,620]
   notes.forEach((hz,i)=>{
     const start=ctx.currentTime+i*(join?.12:.24)
@@ -17,13 +18,14 @@ function play(join){
     osc.stop(start+.6)
   })
 }
-sound.onclick=()=>{
-  ctx??=new AudioContext()
-  enabled=!enabled
-  if(enabled)ctx.resume()
-  else ctx.suspend()
-  sound.textContent=enabled?'Звук вкл.':'Звук выкл.'
-  if(enabled)play(true)
+function startAudio(){
+  const Audio=window.AudioContext || window.webkitAudioContext
+  if(!Audio)return
+  ctx??=new Audio()
+  if(ctx.state!=='running')ctx.resume().catch(()=>{})
+}
+for(const event of ['click','keydown','touchend']){
+  document.addEventListener(event,startAudio,true)
 }
 function focusRow(){
   const i=Math.round(feed.scrollTop/(feed.clientHeight*22/70))
