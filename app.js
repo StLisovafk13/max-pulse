@@ -69,7 +69,9 @@ function render(events){
   }
 }
 let first=true
+const sessionKey='max-pulse.live'
 function reset(msg){
+  try{sessionStorage.removeItem(sessionKey)}catch{}
   generation++
   clearTimeout(timer)
   preview=false
@@ -104,6 +106,9 @@ async function poll(token,run){
     const data=await res.json()
     if(run!==generation)return
     statusLine.textContent='● В эфире · '+(data.title||'MAX')
+    if(first){
+      try{sessionStorage.setItem(sessionKey,token)}catch{}
+    }
     render(data.events)
     first=false
   }catch{
@@ -114,10 +119,18 @@ async function poll(token,run){
 }
 $('login').onsubmit=e=>{
   e.preventDefault()
-  const token=$('code').value.trim()
+  connect($('code').value.trim())
+}
+function connect(token){
   if(!/^[\w-]{32}$/.test(token))return reset('Проверьте код из сообщения бота')
+  $('login').hidden=true
+  $('code').value=''
   statusLine.textContent='Подключение…'
   $('back').hidden=false
   clearTimeout(timer)
   poll(token,++generation)
 }
+
+let saved
+try{saved=sessionStorage.getItem(sessionKey)}catch{}
+if(saved)connect(saved)
