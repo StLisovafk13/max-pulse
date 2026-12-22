@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Пульс · MAX</title>
+<style>
+*{box-sizing:border-box}
+body{background:#030303;color:white;font:16px Arial,sans-serif;margin:0;overflow:hidden}
+body:before,body:after{content:"";position:fixed;inset:-15% -15% auto;height:48%;background:radial-gradient(ellipse at 28% 27%,#ffffff60,transparent 55%),radial-gradient(ellipse at 86% 19%,#ffffff44,transparent 58%);filter:url(#mist) blur(9px);pointer-events:none;animation:drift 17s ease-in-out infinite alternate}
+body:after{top:auto;bottom:-15%;rotate:180deg;animation-delay:-10s}
+@keyframes drift{to{translate:6% 3%}}
+header,footer{position:fixed;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:2}
+header{top:5vh}footer{bottom:5vh;font-size:13px;color:#ccc}
+strong{display:flex;align-items:center;gap:10px;letter-spacing:3px;font-size:15px}
+button,input{font:inherit;color:white;background:#111a;border:1px solid #ffffff40;border-radius:30px;padding:13px 19px}
+button{cursor:pointer;font-size:14px}
+button:hover{background:#333}
+main,form{display:grid;place-items:center;text-align:center}
+main{height:100dvh}
+form{width:min(92vw,450px)}
+h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.055em;margin:20px 0 0}
+p{color:#bbb;line-height:1.55;margin:16px 0 28px}
+input{text-align:center;width:100%;height:52px}
+.primary{background:white;color:black;width:100%;height:52px;font-weight:bold;margin:12px 0}
+.primary:hover{background:#ddd}
+#demo{border:none;color:#ddd}
+[hidden]{display:none!important}
+section{width:100%;height:70dvh;overflow:auto;scroll-snap-type:y mandatory;scrollbar-width:none;mask-image:linear-gradient(transparent,#000 35% 65%,transparent);padding-block:24dvh}
+article{height:22dvh;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;opacity:.45;scale:.8;filter:blur(1px);transition:.3s}
+article.active{opacity:1;scale:1;filter:none}
+a{color:white;font-size:clamp(25px,5vw,64px);letter-spacing:-.04em;font-weight:bold;text-decoration:none;max-width:92vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a:hover{text-decoration:underline}
+a[href]:after{content:" ↗";font-size:.55em;vertical-align:top}
+b{color:#ff505a;font-size:clamp(20px,3vw,38px)}
+.join{color:#51ed98}
+time,small{color:#aaa;font:13px monospace;letter-spacing:1px}
+#status{max-width:65%;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
+@media(max-height:560px){form{scale:.72}article{gap:1px}a,b{font-size:18px}}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="mist"><feTurbulence baseFrequency=".004 .014" numOctaves="4" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="210"/></filter></svg>
+<header><strong><svg width="40" height="32" viewBox="0 0 40 32"><path d="M0 16H9L14 6L20 28L26 2L31 16H40" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>ПУЛЬС</strong><button id="sound">Звук выкл.</button></header>
+<main>
+<form id="login">
+<small>MAX · КАНАЛ</small>
+<h1>Пульс канала</h1>
+<p>Выберите канал в боте MAX и отправьте ему<br><strong style="display:inline;letter-spacing:0;color:white">/live</strong> в личном чате, чтобы получить код.</p>
+<input id="code" type="password" autocomplete="off" required aria-label="Личный код" placeholder="Код от бота">
+<button class="primary">Подключиться</button>
+<button id="demo" type="button">Посмотреть пример ↓</button>
+</form>
+<section hidden id="feed" tabindex="0" aria-label="Уведомления"></section>
+<div hidden id="empty">Ждём новых событий</div>
+</main>
+<footer><span id="status" role="status">Нет подключения</span><button hidden id="back">Выйти</button></footer>
+<script src="app.js"></script></html>
